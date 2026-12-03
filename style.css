@@ -5,25 +5,38 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-
 body {
     background-color: #faf5ff;
+    overflow-x: hidden;
 }
 
 nav {
-    width: 1250px;
+    max-width: 1250px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     margin: 0 auto;
     padding: 25px;
     background-color: rgb(113, 40, 182);
     display: flex;
     justify-content: space-between;
+    align-items: center;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+    color: white;
 }
 
 .logo {
     color: white;
     text-decoration: none;
     font-size: 24px;
-
     font-weight: bold;
 }
 
@@ -32,7 +45,6 @@ nav {
     gap: 30px;
 }
 
-
 .nav-link {
     color: white;
     text-decoration: none;
@@ -40,18 +52,19 @@ nav {
 }
 
 .main {
-    width: 1250px;
-    height: 350px;
+    max-width: 1250px;
+    width: 100%;
+    min-height: 350px;
     margin: 0 auto;
+    padding: 80px 20px;
     color: white;
     text-align: center;
     background-image: linear-gradient(145deg, rgb(233, 87, 233), rgb(140, 72, 185));
 }
 
 h1 {
-    padding: 100px 0 30px;
+    padding: 0 0 30px;
     font-size: 50px;
-
 }
 
 .desc-slogan {
@@ -60,13 +73,14 @@ h1 {
 
 p {
     padding: 0 0 35px;
-
+    color: rgb(97, 96, 96);
 }
 
 .btn {
+    display: inline-block;
     background-color: white;
     border-radius: 30px;
-    margin-bottom: 40px;
+    margin-bottom: 15px;
     text-decoration: none;
     color: blueviolet;
     font-weight: bold;
@@ -75,24 +89,28 @@ p {
 }
 
 .learn-more {
+    display: inline-block;
     border: 2px solid white;
     padding: 10px 20px;
     border-radius: 30px;
-    margin-bottom: 40px;
+    margin-bottom: 15px;
     text-decoration: none;
     color: white;
     font-weight: bold;
 }
 
 .stats {
-    width: 1250px;
+    max-width: 1250px;
+    width: 100%;
     margin: 0 auto;
     background-color: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 60px 0 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 60px 20px 30px;
+    text-align: center;
 }
+
 
 .stat {
     color: blueviolet;
@@ -102,18 +120,22 @@ p {
 }
 
 .description {
-    margin-top: -10px;
+    margin-top: 5px;
     color: rgb(97, 96, 96);
     font-weight: 400;
+    font-size: 16px;
 }
 
 main {
-    width: 1250px;
-    margin: 0 auto
+    max-width: 1250px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
 }
 
 .our-services {
     text-align: center;
+    padding: 0 20px;
 }
 
 h3 {
@@ -123,14 +145,11 @@ h3 {
     color: blueviolet;
 }
 
-p {
-    color: rgb(97, 96, 96);
-}
-
 .card-grid {
     display: grid;
     margin: 20px 0;
-    grid-template-columns: repeat(4, 1fr);
+    padding: 0 20px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 40px;
 }
 
@@ -146,6 +165,7 @@ p {
     box-shadow: 0 5px 15px rgba(80, 80, 80, 0.5);
     transform: translateY(-15px);
 }
+
 .img {
     font-size: 45px;
     margin-bottom: 25px;
@@ -155,36 +175,35 @@ p {
     color: blueviolet;
     font-weight: 700;
     font-size: 24px;
+    margin-bottom: 10px;
 }
 
 .description-card {
     color: rgb(2, 2, 180);
     line-height: 1.7;
-
+    padding-bottom: 0;
 }
 
-
-.reviews{
+.reviews {
     margin-top: 50px;
     background-color: white;
-    height: 400px;
-    padding-top: 30px;
+    padding: 30px 20px 50px;
 }
 
-
 .reviews-flex {
-    display: flex;
-    gap: 60px;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1060px;
+    margin: 20px auto 0;
 }
 
 .block {
     background-color: #f5f3ff;
     text-align: left;
     padding: 30px;
-    margin-top: 20px;
-    width: 500px;
-    height: 200px;
+    width: 100%;
+    min-height: 200px;
     border-radius: 10px;
 }
 
@@ -197,14 +216,18 @@ p {
 .autor {
     color: darkblue;
     font-weight: bold;
-    margin-bottom: -30px;
+    padding-bottom: 0;
 }
 
 .meet-flex {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    justify-items: center;
     text-align: center;
-    gap: 130px;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 .meet-block {
@@ -212,7 +235,7 @@ p {
 }
 
 .circle {
-    margin-top: 40px;
+    margin: 40px auto 0;
     width: 150px;
     height: 150px;
     border-radius: 50%;
@@ -229,40 +252,116 @@ p {
     color: rgb(58, 58, 58);
 }
 
-
 .cta {
-  padding: 60px 20px;
-  text-align: center;
-  background-image: linear-gradient(105deg, rgb(175, 103, 241) 0%, rgb(238, 130, 197) 100%);
+    width: 100%;
+    padding: 60px 20px;
+    text-align: center;
+    background-image: linear-gradient(105deg, rgb(175, 103, 241) 0%, rgb(243, 83, 182) 100%);
 }
 
 #white {
-  color: white;
-  margin-top: 0;
+    color: white;
+    margin-top: 0;
 }
 
 #cta-p {
-  color: white;
-  padding-bottom: 30px;
+    color: white;
+    padding-bottom: 30px;
 }
 
 footer {
-    width: 1250px;
+    position: relative;
+    padding: 50px 40px 25px;
+    max-width: 1250px;
+    width: 100%;
     margin: 0 auto;
     background-color: rgb(113, 40, 182);
 }
 
 .footer-links-block {
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 35px;
 }
 
 h4 {
     color: white;
+    font-size: 16px;
+    margin: 0 0 18px 0;
+}
+
+.footer-logo {
+    font-size: 19px;
 }
 
 .footer-p {
     color: white;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-bottom: 0;
+    max-width: 260px;
+}
 
+.link-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.footer-link {
+    color: rgb(214, 214, 214);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    padding-top: 25px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: white;
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links-block {
+        display: none;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .btn,
+    .learn-more {
+        display: block;
+        margin: 0 auto 15px;
+        max-width: 250px;
+    }
+
+    h3 {
+        font-size: 32px;
+    }
 }
